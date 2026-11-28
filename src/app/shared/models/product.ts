@@ -1,0 +1,9 @@
+
+export interface Iproduct {
+ name: string;
+ description: string;
+ image: string;
+ price: number;
+ status: string;
+ id: string;
+}

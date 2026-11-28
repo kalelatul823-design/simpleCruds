@@ -1,0 +1,73 @@
+<div class="container-fluid">
+  <h2 class="mt-3 badge-danger P-3 text-center">PRODUCT CRUD - 1</h2>
+  <div class="row mt-5">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-body">
+              <h2>product crud</h2>
+                <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" class="form-control" #nameRef>
+        </div>
+        <div class="form-group">
+            <label for="description">Product Description</label>
+            <input type="text" class="form-control" #descriptionRef>
+        </div>
+        <div class="form-group">
+            <label for="image">Product Image</label>
+            <input type="text" class="form-control" #imageRef>
+        </div>
+        <div class="form-group">
+            <label for="image">Product Price</label>
+            <input type="number" class="form-control" #priceRef>
+        </div>
+         <div class="form-group">
+            <label for="status">Product Status</label>
+            <select class="form-control" #statusRef>
+                <option value="" selected disabled>Select Status</option>
+                <option value="Available">Available</option>
+                <option value="Coming soon">Coming soon</option>
+                <option value="Out Of Stock">Out Of Stock</option>
+            </select>
+        </div>
+        <button *ngIf="!isInEditMode" (click)="onAddProduct()" mat-raised-button color="primary" class="w-100">Add Product</button>
+        <button *ngIf="isInEditMode" (click)="onUpdateProduct()" mat-raised-button color="accent" class="w-100">Update Product</button>
+            </div>
+        </div>
+    </div>
+  </div>
+  <div class="row mt-5">
+    <div class="col-md-4 mt-3" *ngFor="let pro of productArrs">
+      <mat-card class="example-card card">
+        <mat-card-header>
+          <mat-card-title>{{pro.name}}</mat-card-title>
+          
+        </mat-card-header>
+        <img 
+          mat-card-image
+          [src]="pro.image"
+          [alt]="pro.name"
+          class="product-img"
+        />
+        <mat-card-content>
+          <p>
+           {{pro.description}}
+          </p>
+          <div class="d-flex justify-content-between">
+            <span class="text-success">{{pro.price | currency : "INR"}}</span>
+            <span class="badge" [ngClass]="{
+              'badge-success' : pro.status === 'Available',
+              'badge-warning' : pro.status === 'Coming soon',
+              'badge-danger' : pro.status === 'Out Of Stock'
+            }">{{pro.status}}</span>
+          </div>
+        </mat-card-content>
+        <mat-card-actions class="d-flex justify-content-between">
+          <button (click)="onEditProduct(pro)" mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+          <button (click)="onRemoveProduct(pro.id)" mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+        
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="container-fluid mt-5">
+    <h2 class="mt-3 badge-success P-3 text-center">LAIBARY MANAGEMENT -1</h2>
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="ml-2">laibary management</h2>
+                    <div class="form-group">
+                        <label for="bookName">Book Name</label>
+                        <input type="text" class="form-control" #bookNameRef>
+                    </div>
+                    <div class="form-group">
+                        <label for="authorName">Author Name</label>
+                        <input type="text" class="form-control" #authorRef>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookPrice">Book Price</label>
+                        <input type="number" class="form-control" #priceRef>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select class="form-control" #categoryRef>
+                            <option value="" selected disabled>Select Category</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Mathematics">Mathematics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="publishedDate">Published Date</label>
+                        <input type="date" class="form-control" #publishedDateRef>
+                    </div>
+                    <div class="form-group">
+                        <label for="copies">Copies</label>
+                        <input type="number" class="form-control" #copiesRef>
+                    </div>
+                    <button *ngIf="!isInEditMode" (click)="onAddBook()" mat-raised-button color="primary" class="w-100">Add Book</button>
+                    <button *ngIf="isInEditMode" (click)="onUpdateBook()" mat-raised-button color="accent" class="w-100">Update Book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  <div class="row mt-5">
+    <div class="col-md-12">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center">
+          <thead class="table-dark">
+            <tr>
+              <th>Sr No</th>
+              <th>Book Name</th>
+              <th>Author Name</th>
+              <th>Book Price</th>
+              <th>Category</th>
+              <th>Published Date</th>
+              <th>Copies</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let laibary of laibaryArrs; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ laibary.bookName }}</td>
+              <td>{{ laibary.authorName }}</td>
+              <td>{{ laibary.bookPrice }}</td>
+              <td>{{ laibary.category }}</td>
+              <td>{{ laibary.publishedDate }}</td>
+              <td>{{ laibary.copies }}</td>
+
+              <td>
+                <button (click)="onEditBook(laibary)" mat-mini-fab color="primary">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </td>
+
+              <td>
+                <button (click)="onRemove(laibary.id)" mat-mini-fab color="warn">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
